@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Express | Delicious Food Delivered Fast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> Food<span>Express</span>
+            </div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Craving Something Delicious?</h1>
+            <p>Freshly prepared, packed with flavor, and delivered right to your doorstep. Order your favorite meals now!</p>
+            <a href="#menu" class="btn">Explore Menu <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Delicious Food Banner">
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Our Scrumptious <span>Menu</span></h2>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="pizza">Pizza</button>
+            <button class="tab-btn" data-filter="burger">Burger</button>
+            <button class="tab-btn" data-filter="biryani">Biryani</button>
+            <button class="tab-btn" data-filter="momos">Momos</button>
+            <button class="tab-btn" data-filter="drinks">Drinks</button>
+            <button class="tab-btn" data-filter="desserts">Desserts</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Our Kitchen">
+        </div>
+        <div class="about-content">
+            <h2>Why Choose <span>Food Express</span>?</h2>
+            <p>We are committed to serving the highest quality food made with fresh ingredients. Our top-rated chefs ensure every bite is full of authentic taste, and our super-fast delivery agents make sure it reaches you piping hot.</p>
+            <div class="features">
+                <div class="feature"><i class="fas fa-truck"></i> Fast Delivery</div>
+                <div class="feature"><i class="fas fa-heart"></i> Fresh Food</div>
+                <div class="feature"><i class="fas fa-percentage"></i> Best Offers</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <i class="fas fa-times" id="closeCart"></i>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <p class="empty-msg">Your cart is empty!</p>
+        </div>
+        <div class="cart-footer">
+            <div class="subtotal">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="btn checkout-btn" id="goToCheckout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal" id="closeModal"></i>
+            <h2><i class="fas fa-shopping-bag"></i> Checkout & Order Summary</h2>
+            
+            <div class="checkout-grid">
+                <div class="order-summary-box">
+                    <h3>Order Summary</h3>
+                    <div id="summaryItems"></div>
+                    <hr>
+                    <div class="summary-total">Total: <span id="summaryTotal">₹0</span></div>
+                </div>
+
+                <form id="orderForm" class="order-form">
+                    <h3>Delivery Details</h3>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" rows="3" required placeholder="Enter full address with landmark"></textarea>
+                    </div>
+                    <button type="submit" class="btn place-order-btn">Place Order (Cash on Delivery)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>Food<span>Express</span></h3>
+                <p>Savor the best taste in town. Your satisfaction is our priority.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Opening Hours</h3>
+                <p>Monday - Friday: 10:00 AM - 11:00 PM</p>
+                <p>Saturday - Sunday: 09:00 AM - 12:00 AM</p>
+            </div>
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> support@foodexpress.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Foodie Street, New Delhi, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Food Express | Designed with ❤️
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
